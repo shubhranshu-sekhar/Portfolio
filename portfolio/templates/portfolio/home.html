@@ -1,0 +1,385 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<!-- Hero Section -->
+<section id="home" class="hero-section position-relative">
+    <div class="container">
+        <div class="row align-items-center py-5">
+            <div class="col-lg-7 order-2 order-lg-1 text-center text-lg-start mb-5 mb-lg-0 z-index-1" data-aos="fade-right">
+                <p class="text-primary fw-bold mb-2 text-uppercase tracking-wider">Hello, World!</p>
+                <h1 class="display-5 fw-bold mb-3">I'm <span class="text-primary">Shubhranshu Sekhar Behera</span></h1>
+                <p class="lead mb-4 text-secondary mx-auto mx-lg-0" style="max-width: 500px;">Building clean, modern, and scalable web solutions.</p>
+                <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3 mb-4">
+                    <a href="#projects" class="btn btn-primary rounded-pill px-4 shadow-sm transition-all hover-lift"><i class="fas fa-project-diagram me-2"></i>View Projects</a>
+                    <a href="#contact" class="btn btn-outline-dark rounded-pill px-4 transition-all hover-lift"><i class="fas fa-envelope me-2"></i>Contact Me</a>
+                </div>
+                <div class="hero-social-links d-flex gap-4 justify-content-center justify-content-lg-start" data-aos="fade-up" data-aos-delay="200">
+                    <a href="#" class="text-dark fs-3 hover-primary transition-all"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/shubhranshu-sekhar-behera-310a5b383?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="text-dark fs-3 hover-primary transition-all"><i class="bi bi-linkedin"></i></a>
+                    <a href="mailto:shubhranshusekhar2007@gmail.com" class="text-dark fs-3 hover-primary transition-all"><i class="bi bi-envelope"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-5 order-1 order-lg-2 d-flex justify-content-center align-items-center mb-5 mb-lg-0" data-aos="zoom-in" data-aos-delay="300">
+                <div class="position-relative text-center" style="max-width: 250px; width: 100%;">
+                    <div class="blob-shape bg-primary opacity-10 position-absolute w-100 h-100 rounded-circle scale-150 z-index-0" style="top: 0; left: 0;"></div>
+                    <img src="{% static 'portfolio/images/profile.png' %}" alt="Shubhranshu Sekhar Behera" class="img-fluid hero-img position-relative z-index-1 shadow-lg rounded-circle">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Strip -->
+<div class="stats-strip py-4 bg-white border-top border-bottom position-relative z-index-1" data-aos="fade-up">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-md-3 col-6">
+                <h3 class="fw-bold text-primary mb-1">10+</h3>
+                <p class="text-secondary mb-0 small text-uppercase tracking-wider fw-semibold">Projects</p>
+            </div>
+            <div class="col-md-3 col-6">
+                <h3 class="fw-bold text-primary mb-1">Python</h3>
+                <p class="text-secondary mb-0 small text-uppercase tracking-wider fw-semibold">Django Focus</p>
+            </div>
+            <div class="col-md-3 col-6">
+                <h3 class="fw-bold text-primary mb-1">Responsive</h3>
+                <p class="text-secondary mb-0 small text-uppercase tracking-wider fw-semibold">Web Design</p>
+            </div>
+            <div class="col-md-3 col-6">
+                <h3 class="fw-bold text-primary mb-1">100%</h3>
+                <p class="text-secondary mb-0 small text-uppercase tracking-wider fw-semibold">Commitment</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- About Section -->
+<section id="about" class="about-section py-5">
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title display-5 fw-bold">About Me</h2>
+        </div>
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0 pe-lg-5" data-aos="fade-right" data-aos-delay="100">
+                <div class="glass-card p-4 p-md-5 rounded-4 h-100 d-flex flex-column justify-content-center text-center text-lg-start shadow-sm">
+                    <h3 class="fw-bold mb-3 text-primary">Shubhranshu <span class="text-dark">Behera</span></h3>
+                    <h5 class="fw-semibold text-secondary mb-4">Frontend Developer & Problem Solver</h5>
+                    <p class="fs-6 lh-lg mb-0 text-dark opacity-75">Building modern, elegant web solutions via scalable backend architecture paired with dynamic frontend experiences. Passionate about writing high-quality software and embracing continuous learning.</p>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                <div class="card glass-card border-0 p-4 rounded-4">
+                    <h4 class="fw-bold mb-4 text-center">Technical Arsenal</h4>
+                    
+                    <div class="mb-4">
+                        <h6 class="text-uppercase text-muted fw-bold mb-3"><i class="fas fa-laptop-code me-2 text-primary"></i>Frontend</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="skill-badge fw-medium shadow-sm">HTML5</span>
+                            <span class="skill-badge fw-medium shadow-sm">CSS3</span>
+                            <span class="skill-badge fw-medium shadow-sm">JavaScript</span>
+                            <span class="skill-badge fw-medium shadow-sm">Bootstrap 5</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h6 class="text-uppercase text-muted fw-bold mb-3"><i class="fas fa-server me-2 text-primary"></i>Backend</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="skill-badge fw-medium shadow-sm">Python</span>
+                            <span class="skill-badge bg-primary text-white border-primary shadow-sm">Django</span>
+                            <span class="skill-badge fw-medium shadow-sm">REST APIs</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h6 class="text-uppercase text-muted fw-bold mb-3"><i class="fas fa-tools me-2 text-primary"></i>Tools & Databases</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="skill-badge fw-medium shadow-sm">Git</span>
+                            <span class="skill-badge bg-dark text-white border-dark shadow-sm">GitHub</span>
+                            <span class="skill-badge fw-medium shadow-sm">SQL</span>
+                            <span class="skill-badge fw-medium shadow-sm">PostgreSQL / SQLite</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="projects-section py-5">
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title display-5 fw-bold">Featured Projects</h2>
+            <p class="text-muted fs-5">Here are some of the web applications I've built.</p>
+        </div>
+        <div class="row g-4">
+            {% for project in projects %}
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:1 }}00">
+                <div class="card project-card glass-card h-100 border-0 rounded-4 overflow-hidden position-relative group transition-all hover-lift-card">
+                    <div class="project-img-wrapper position-relative overflow-hidden" style="height: 220px;">
+                        {% if project.image %}
+                        <img src="{{ project.image.url }}" alt="{{ project.title }}" class="card-img-top w-100 h-100" style="object-fit: cover; transition: transform 0.5s ease;">
+                        {% else %}
+                        <img src="https://ui-avatars.com/api/?name={{ project.title|urlencode }}&size=600&background=E9ECEF&color=495057" alt="Placeholder" class="card-img-top w-100 h-100" style="object-fit: cover; transition: transform 0.5s ease;">
+                        {% endif %}
+                        <div class="project-overlay position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50 d-flex align-items-center justify-content-center opacity-0 transition-all">
+                            <div class="d-flex gap-3">
+                                {% if project.github_link %}
+                                <a href="{{ project.github_link }}" target="_blank" class="btn btn-light rounded-circle shadow project-link"><i class="fab fa-github"></i></a>
+                                {% endif %}
+                                {% if project.live_link %}
+                                <a href="{{ project.live_link }}" target="_blank" class="btn btn-primary rounded-circle shadow project-link"><i class="fas fa-external-link-alt"></i></a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body d-flex flex-column p-4">
+                        <h4 class="card-title fw-bold mb-2">{{ project.title }}</h4>
+                        <div class="mb-3 d-flex flex-wrap gap-1">
+                            {% for tech in project.tech_stack.split %}
+                            <span class="badge bg-primary bg-opacity-10 text-primary fw-normal border border-primary border-opacity-25">{{ tech }}</span>
+                            {% endfor %}
+                        </div>
+                        <p class="card-text text-secondary mb-4 flex-grow-1" style="font-size: 0.95rem; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">{{ project.description }}</p>
+                        <div class="d-flex gap-2 mt-auto pt-3 border-top border-secondary border-opacity-25">
+                            {% if project.github_link %}
+                            <a href="{{ project.github_link }}" target="_blank" class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-semibold flex-fill"><i class="fab fa-github me-1"></i> Code</a>
+                            {% endif %}
+                            {% if project.live_link %}
+                            <a href="{{ project.live_link }}" target="_blank" class="btn btn-sm btn-primary rounded-pill px-3 fw-semibold flex-fill"><i class="fas fa-external-link-alt me-1"></i> Live Demo</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <!-- Dummy Projects when database is empty -->
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="card project-card glass-card h-100 border-0 rounded-4 overflow-hidden transition-all hover-lift-card">
+                    <div class="project-img-wrapper position-relative overflow-hidden" style="height: 220px; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);">
+                        <div class="w-100 h-100 d-flex align-items-center justify-content-center text-white text-opacity-50 fs-1"><i class="fas fa-shopping-cart"></i></div>
+                    </div>
+                    <div class="card-body d-flex flex-column p-4">
+                        <h4 class="card-title fw-bold mb-2">E-Commerce Platform</h4>
+                        <div class="mb-3 d-flex flex-wrap gap-1">
+                            <span class="badge bg-primary bg-opacity-10 text-primary fw-normal border border-primary border-opacity-25">Django</span>
+                            <span class="badge bg-primary bg-opacity-10 text-primary fw-normal border border-primary border-opacity-25">SQL</span>
+                            <span class="badge bg-primary bg-opacity-10 text-primary fw-normal border border-primary border-opacity-25">Bootstrap</span>
+                        </div>
+                        <p class="card-text text-secondary mb-4 flex-grow-1" style="font-size: 0.95rem;">A full-featured e-commerce application with user authentication, product catalog, shopping cart, and mock payment integration.</p>
+                        <div class="d-flex justify-content-between mt-auto pt-3 border-top border-light">
+                            <a href="#" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-semibold"><i class="fab fa-github me-1"></i> GitHub</a>
+                            <a href="#" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold"><i class="fas fa-external-link-alt me-1"></i> Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="card project-card glass-card h-100 border-0 rounded-4 overflow-hidden transition-all hover-lift-card">
+                    <div class="project-img-wrapper position-relative overflow-hidden" style="height: 220px; background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);">
+                        <div class="w-100 h-100 d-flex align-items-center justify-content-center text-white text-opacity-50 fs-1"><i class="fas fa-tasks"></i></div>
+                    </div>
+                    <div class="card-body d-flex flex-column p-4">
+                        <h4 class="card-title fw-bold mb-2">Task Management API</h4>
+                        <div class="mb-3 d-flex flex-wrap gap-1">
+                            <span class="badge bg-primary bg-opacity-10 text-primary fw-normal border border-primary border-opacity-25">Django REST</span>
+                            <span class="badge bg-primary bg-opacity-10 text-primary fw-normal border border-primary border-opacity-25">Python</span>
+                        </div>
+                        <p class="card-text text-secondary mb-4 flex-grow-1" style="font-size: 0.95rem;">A robust REST API for managing tasks and team collaboration, featuring JWT authentication and complex database relationships.</p>
+                        <div class="d-flex justify-content-between mt-auto pt-3 border-top border-light">
+                            <a href="#" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-semibold"><i class="fab fa-github me-1"></i> GitHub</a>
+                            <a href="#" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold"><i class="fas fa-external-link-alt me-1"></i> Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="card project-card glass-card h-100 border-0 rounded-4 overflow-hidden transition-all hover-lift-card">
+                    <div class="project-img-wrapper position-relative overflow-hidden" style="height: 220px; background: linear-gradient(135deg, #FF416C 0%, #FF4B2B 100%);">
+                        <div class="w-100 h-100 d-flex align-items-center justify-content-center text-white text-opacity-50 fs-1"><i class="fas fa-chart-line"></i></div>
+                    </div>
+                    <div class="card-body d-flex flex-column p-4">
+                        <h4 class="card-title fw-bold mb-2">Portfolio Dashboard</h4>
+                        <div class="mb-3 d-flex flex-wrap gap-1">
+                            <span class="badge bg-primary bg-opacity-10 text-primary fw-normal border border-primary border-opacity-25">JavaScript</span>
+                            <span class="badge bg-primary bg-opacity-10 text-primary fw-normal border border-primary border-opacity-25">Chart.js</span>
+                            <span class="badge bg-primary bg-opacity-10 text-primary fw-normal border border-primary border-opacity-25">CSS3</span>
+                        </div>
+                        <p class="card-text text-secondary mb-4 flex-grow-1" style="font-size: 0.95rem;">An interactive dashboard for visualizing data trends, utilizing modern JavaScript libraries for dynamic charting and data manipulation.</p>
+                        <div class="d-flex justify-content-between mt-auto pt-3 border-top border-light">
+                            <a href="#" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-semibold"><i class="fab fa-github me-1"></i> GitHub</a>
+                            <a href="#" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold"><i class="fas fa-external-link-alt me-1"></i> Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Resume & Education Section -->
+<section id="resume" class="resume-section py-5">
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title display-5 fw-bold">Resume & Achievements</h2>
+        </div>
+        <div class="row g-5">
+            <!-- Education -->
+            <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+                <div class="glass-card p-4 rounded-4 h-100">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-circle text-primary me-3 fs-4">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="fw-bold mb-0">Education</h3>
+                </div>
+                
+                <div class="timeline border-start border-primary border-2 ms-3 ps-4 position-relative">
+                    <div class="timeline-item mb-5 position-relative">
+                        <div class="timeline-dot position-absolute bg-primary rounded-circle border border-white border-3" style="width: 16px; height: 16px; left: -25px; top: 5px;"></div>
+                        <h5 class="fw-bold mb-1">Bachelor of Technology Degree</h5>
+                        <p class="text-primary fw-semibold mb-2">ITER, Siksha 'O' Anusandhan &bull; 2024 - 2028</p>
+                        <p class="text-secondary mb-0">Currently pursuing a degree with a strong focus on software engineering, data structures, algorithms, and web technologies.</p>
+                    </div>
+                    
+                    <div class="timeline-item position-relative">
+                        <div class="timeline-dot position-absolute bg-primary rounded-circle border border-white border-3" style="width: 16px; height: 16px; left: -25px; top: 5px;"></div>
+                        <h5 class="fw-bold mb-1">Higher Secondary Education</h5>
+                        <p class="text-primary fw-semibold mb-2">Cohen International School &bull; 2022 - 2024</p>
+                        <p class="text-secondary mb-0">Completed background studies with high marks in Computer Science and Mathematics, building the foundation for analytical problem solving.</p>
+                    </div>
+                </div>
+                </div>
+            </div>
+            
+            <!-- Achievements -->
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                <div class="glass-card p-4 rounded-4 h-100">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="bg-primary bg-opacity-10 p-3 rounded-circle text-primary me-3 fs-4">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h3 class="fw-bold mb-0">Key Achievements</h3>
+                    </div>
+                    
+                    <div class="timeline border-start border-primary border-2 ms-3 ps-4 position-relative">
+                        <div class="timeline-item mb-5 position-relative">
+                            <div class="timeline-dot position-absolute bg-primary rounded-circle border border-white border-3" style="width: 16px; height: 16px; left: -25px; top: 5px;"></div>
+                            <h5 class="fw-bold mb-1">Hackathon Winner</h5>
+                            <p class="text-secondary mb-0">Secured top positions in national level coding competitions, developing full-stack web solutions under tight deadlines.</p>
+                        </div>
+                        
+                        <div class="timeline-item mb-5 position-relative">
+                            <div class="timeline-dot position-absolute bg-primary rounded-circle border border-white border-3" style="width: 16px; height: 16px; left: -25px; top: 5px;"></div>
+                            <h5 class="fw-bold mb-1">Open Source Contributor</h5>
+                            <p class="text-secondary mb-0">Actively contributing to various open-source Python libraries, improving existing codebases and adding new documentation.</p>
+                        </div>
+
+                        <div class="timeline-item position-relative">
+                            <div class="timeline-dot position-absolute bg-primary rounded-circle border border-white border-3" style="width: 16px; height: 16px; left: -25px; top: 5px;"></div>
+                            <h5 class="fw-bold mb-1">Certifications</h5>
+                            <p class="text-secondary mb-0">Completed advanced certifications in Django backend development and responsive web design.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5 pt-4" data-aos="fade-up" data-aos-delay="300">
+            <a href="{% url 'resume' %}" target="_blank" class="btn btn-primary btn-lg rounded-pill px-5 shadow hover-lift transition-all">
+                <i class="fas fa-file-alt me-2"></i> View Resume
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="contact-section py-5">
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title display-5 fw-bold">Get In Touch</h2>
+            <p class="text-muted fs-5">Have a question or want to work together? Leave your details below.</p>
+        </div>
+        <div class="row justify-content-center g-4">
+            <!-- Contact Info -->
+            <div class="col-lg-4" data-aos="fade-right" data-aos-delay="100">
+                <div class="card glass-card border-0 rounded-4 h-100 p-4">
+                    <h4 class="fw-bold mb-4">Contact Details</h4>
+                    
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-circle me-3 fs-5 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 50px; height: 50px;">
+                            <i class="bi bi-envelope"></i>
+                        </div>
+                        <div class="contact-info-content" style="min-width: 0; flex: 1;">
+                            <h6 class="fw-bold mb-1">Email</h6>
+                            <a href="mailto:shubhranshusekhar2007@gmail.com" class="text-secondary text-decoration-none hover-primary contact-email-text d-block">shubhranshusekhar2007@gmail.com</a>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-circle me-3 fs-5 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Location</h6>
+                            <p class="text-secondary mb-0">Odisha, India</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-circle me-3 fs-5 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Social Profiles</h6>
+                            <div class="d-flex gap-2 mt-2">
+                                <a href="#" class="text-dark hover-primary fs-5 transition-all"><i class="fab fa-github"></i></a>
+                                <a href="https://www.linkedin.com/in/shubhranshu-sekhar-behera-310a5b383?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="text-dark hover-primary fs-5 transition-all"><i class="bi bi-linkedin"></i></a>
+                                <a href="#" class="text-dark hover-primary fs-5 transition-all"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 pt-4 border-top">
+                        <a href="https://www.linkedin.com/in/shubhranshu-sekhar-behera-310a5b383?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="btn btn-outline-primary border-2 w-100 rounded-pill py-2 fw-bold d-flex align-items-center justify-content-center gap-2 transition-all hover-lift text-primary">
+                            <i class="bi bi-linkedin fs-5"></i>
+                            Connect on LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="col-lg-8" data-aos="fade-left" data-aos-delay="200">
+                <div class="contact-card glass-card p-4 p-md-5 border-0 rounded-4">
+                    <form method="POST" action="{% url 'home' %}#contact">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                {{ form.name|as_crispy_field }}
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                {{ form.email|as_crispy_field }}
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            {{ form.message|as_crispy_field }}
+                        </div>
+                        <div class="d-none">
+                            {{ form.bot_catcher }}
+                        </div>
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-primary btn-submit btn-lg px-5 rounded-pill shadow hover-lift transition-all">Send Message <i class="fas fa-paper-plane ms-2"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

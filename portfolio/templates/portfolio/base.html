@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Shubhranshu, a Frontend Developer specialized in creating modern, robust, and scalable web solutions.">
+    <title>{% block title %}Shubhranshu | Frontend Developer Portfolio{% endblock %}</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Favicon -->
+    {% load static %}
+    <link rel="icon" type="image/png" href="{% static 'portfolio/favicon.png' %}">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="70" tabindex="0">
+    
+    <!-- Cursor Glow -->
+    <div id="cursor-glow" class="cursor-glow"></div>
+    <!-- Floating Animated Background -->
+    <div class="animated-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm py-3 transition-all">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="#home">Shubhranshu<span class="text-primary">.</span></a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto fw-semibold">
+                    <li class="nav-item"><a class="nav-link px-3" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#resume">Resume</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#contact">Contact</a></li>
+                    <li class="nav-item"><button id="themeToggle" class="btn btn-link nav-link px-3 text-decoration-none shadow-none"><i class="fas fa-moon fs-5"></i></button></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="https://www.linkedin.com/in/shubhranshu-sekhar-behera-310a5b383?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank"><i class="bi bi-linkedin fs-5"></i></a></li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Notifications -->
+    {% if messages %}
+    <div class="container mt-3 position-absolute top-0 start-50 translate-middle-x" style="z-index: 1050; margin-top: 80px !important;">
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show shadow-sm" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Content Wrapper to prevent animation horizontal overflows -->
+    <div class="overflow-hidden-wrapper">
+        <!-- Content -->
+        {% block content %}
+        {% endblock %}
+
+        <!-- Footer -->
+        <footer class="bg-dark text-white text-center py-5 mt-auto border-top border-secondary">
+            <div class="container">
+                <div class="social-links mb-4 d-flex justify-content-center gap-4">
+                    <a href="https://www.linkedin.com/in/shubhranshu-sekhar-behera-310a5b383?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="text-white-50 hover-white fs-4 transition-all"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" class="text-white-50 hover-white fs-4 transition-all"><i class="fab fa-github"></i></a>
+                    <a href="mailto:shubhranshusekhar2007@gmail.com" class="text-white-50 hover-white fs-4 transition-all"><i class="bi bi-envelope"></i></a>
+                </div>
+                <p class="mb-0 text-white-50">&copy; 2026 Shubhranshu Sekhar Behera. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 100
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Auto-close mobile navbar on link click
+        const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+        const menuToggle = document.getElementById('navbarNav');
+        const navbarToggler = document.querySelector('.navbar-toggler');
+        if (menuToggle && navbarToggler) {
+            navLinks.forEach((link) => {
+                link.addEventListener('click', () => {
+                    if (menuToggle.classList.contains('show')) {
+                        navbarToggler.click();
+                    }
+                });
+            });
+        }
+        
+        // Active highlighting is handled by Bootstrap Scrollspy (data-bs-spy="scroll" on body)
+        
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('themeToggle');
+        const root = document.documentElement;
+        const icon = themeToggle.querySelector('i');
+        
+        const setDarkMode = (isDark) => {
+            if(isDark) {
+                root.setAttribute('data-bs-theme', 'dark');
+                icon.className = 'fas fa-sun fs-5 text-warning';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                root.setAttribute('data-bs-theme', 'light');
+                icon.className = 'fas fa-moon fs-5';
+                localStorage.setItem('theme', 'light');
+            }
+        };
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            setDarkMode(true);
+        } else {
+            setDarkMode(false);
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = root.getAttribute('data-bs-theme');
+            setDarkMode(currentTheme !== 'dark');
+        });
+
+        // Cursor Glow
+        const cursorGlow = document.getElementById('cursor-glow');
+        document.addEventListener('mousemove', (e) => {
+            if(cursorGlow) {
+                cursorGlow.style.left = e.clientX + 'px';
+                cursorGlow.style.top = e.clientY + 'px';
+            }
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

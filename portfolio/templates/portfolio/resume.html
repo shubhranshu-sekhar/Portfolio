@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shubhranshu | Resume</title>
+    {% load static %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="{% static 'portfolio/favicon.png' %}">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f1117;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Top bar */
+        .resume-topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(15,17,23,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .resume-topbar .brand {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: -0.3px;
+        }
+        .resume-topbar .brand span { color: #0d6efd; }
+        .topbar-actions { display: flex; gap: 10px; align-items: center; }
+
+        /* Page counter pill */
+        .page-counter {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Main content area */
+        .resume-main {
+            padding: 40px 20px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+        }
+
+        /* Each resume page */
+        .resume-page-wrapper {
+            width: 100%;
+            max-width: 860px;
+            position: relative;
+        }
+        .resume-page-label {
+            display: inline-block;
+            background: rgba(13,110,253,0.15);
+            border: 1px solid rgba(13,110,253,0.3);
+            color: #6ea8fe;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 4px 14px;
+            border-radius: 50px;
+            margin-bottom: 12px;
+        }
+        .resume-page-img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow:
+                0 0 0 1px rgba(255,255,255,0.07),
+                0 24px 60px rgba(0,0,0,0.6);
+            display: block;
+            background: #fff;
+        }
+
+        /* Divider between pages */
+        .page-divider {
+            width: 100%;
+            max-width: 860px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: rgba(255,255,255,0.15);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .page-divider::before,
+        .page-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255,255,255,0.08);
+        }
+
+        /* Bottom back button */
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.88rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s;
+            margin-top: 8px;
+        }
+        .back-home:hover { color: #fff; }
+
+        /* Buttons */
+        .btn-download {
+            background: #0d6efd;
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 8px 22px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: background 0.2s, transform 0.15s;
+        }
+        .btn-download:hover {
+            background: #0b5ed7;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+        .btn-back {
+            background: rgba(255,255,255,0.07);
+            color: rgba(255,255,255,0.75);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50px;
+            padding: 8px 18px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .btn-back:hover {
+            background: rgba(255,255,255,0.12);
+            color: #fff;
+        }
+
+        /* Mobile View styling for resume page */
+        @media (max-width: 575.98px) {
+            .resume-topbar {
+                padding: 12px 16px;
+                flex-direction: column;
+                gap: 12px;
+                align-items: center;
+                text-align: center;
+            }
+            .topbar-actions {
+                width: 100%;
+                justify-content: center;
+                gap: 8px;
+            }
+            .page-counter {
+                display: none;
+            }
+            .btn-download, .btn-back {
+                padding: 6px 14px;
+                font-size: 0.8rem;
+                flex: 1;
+                justify-content: center;
+            }
+            .resume-main {
+                padding: 20px 10px 40px;
+                gap: 20px;
+            }
+            .resume-page-label {
+                font-size: 0.7rem;
+                padding: 3px 10px;
+            }
+            .page-divider {
+                font-size: 0.7rem;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top bar -->
+    <div class="resume-topbar">
+        <a href="/" class="brand">Shubhranshu<span>.</span></a>
+        <div class="topbar-actions">
+            <span class="page-counter">2 Pages</span>
+            <a href="{% static 'portfolio/images/resume_page1.png' %}" download="Shubhranshu_Resume_Page1.png" class="btn-download">
+                <i class="fas fa-download"></i> Download
+            </a>
+            <a href="/" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+        </div>
+    </div>
+
+    <!-- Resume pages -->
+    <div class="resume-main">
+
+        <!-- Page 1 -->
+        <div class="resume-page-wrapper">
+            <div class="resume-page-label">Page 1 of 2</div>
+            <img
+                src="{% static 'portfolio/images/resume_page1.png' %}"
+                alt="Resume Page 1"
+                class="resume-page-img"
+            >
+        </div>
+
+        <!-- Divider -->
+        <div class="page-divider">Page 2</div>
+
+        <!-- Page 2 -->
+        <div class="resume-page-wrapper">
+            <div class="resume-page-label">Page 2 of 2</div>
+            <img
+                src="{% static 'portfolio/images/resume_page2.png' %}"
+                alt="Resume Page 2"
+                class="resume-page-img"
+            >
+        </div>
+
+        <a href="/" class="back-home">
+            <i class="fas fa-arrow-left"></i> Back to Portfolio
+        </a>
+
+    </div>
+
+</body>
+</html>
